@@ -57,7 +57,8 @@ li::before{content:counter(s);width:44px;height:44px;border-radius:50%;backgroun
 <div class="ask"><h2>Aap ka 1 rupaya bhi matter karta hai</h2><p>Abhi ka goal: Nouman ki apni shaadi, 10 lakh rupay.</p></div>
 <div class="qr"><img src="qr.png" width="900" height="900" alt="NayaPay QR code, ID nouman.0x45@nayapay"></div>
 <a class="save" href="qr.png" download="ek-rupaya-qr.png">Save QR</a>
-<div class="id"><div><span>NayaPay ID</span><b id="nid">nouman.0x45@nayapay</b></div><button id="copy" type="button" aria-live="polite">Copy</button></div>
+<div class="id"><div><span>NayaPay ID</span><b>nouman.0x45@nayapay</b></div><button class="copy" type="button" aria-live="polite">Copy</button></div>
+<div class="id"><div><span>Pakistan se bahar? IBAN</span><b>PK97 NAYA 1234 5030 2161 8280</b></div><button class="copy" type="button" aria-live="polite">Copy</button></div>
 </main></section>
 <section class="table"><main>
 <h2>Isi phone se kaise bhejein</h2>
@@ -76,8 +77,8 @@ li::before{content:counter(s);width:44px;height:44px;border-radius:50%;backgroun
 </main></section>
 <script>{
 document.getElementById('aw').innerHTML=Array.from({length:8},(_,i)=>`<path d="M${i*100} -4H${i*100+100}Q${i*100+90} 48 ${i*100+50} 52Q${i*100+10} 48 ${i*100} -4Z" fill="${i%2?'#FFB81F':'#E8347F'}"/>`).join('');
-const b=document.getElementById('copy'),n=document.getElementById('nid');
-b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(n.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(n);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2000)});
+document.querySelectorAll('.copy').forEach(b=>{const n=b.parentElement.querySelector('b');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(n.textContent.replaceAll(' ',''));b.textContent='Copied'}catch{getSelection().selectAllChildren(n);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2000)})});
 const rs=x=>'Rs '+x.toLocaleString('en-IN'),$=i=>document.getElementById(i);
 const row=(l,v,c)=>{const li=document.createElement('li');if(c)li.className=c;for(const x of[l,v]){const e=document.createElement('span');e.textContent=x;li.append(e)}$('names').append(li)};
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const t=d.baraati.reduce((a,p)=>a+p.amount,0);
