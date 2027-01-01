@@ -68,7 +68,7 @@ li::before{content:counter(s);width:44px;height:44px;border-radius:50%;backgroun
 <h2>Har rupay ka hisaab<span id="day"></span></h2>
 <div class="bar"><i id="fill" style="width:0"></i></div>
 <div class="sum"><span id="got">Jama hue: ...</span><span>Target: Rs 10,00,000</span></div>
-<p class="kh" id="spent"></p>
+<p class="kh" id="left"></p>
 <div class="list"><h2>Baraati list</h2><ul id="names"></ul></div>
 <div class="g"><strong>Goal 1, abhi: Nouman ki shaadi</strong><p>Is waqt aane wala har rupaya isi ke liye hai.</p></div>
 <div class="g"><strong>Goal 2, shaadi ke baad</strong><p>Verified families ke liye har mahine ration, taleem aur sehat. Yeh plan hai, abhi shuru nahi hua.</p></div>
@@ -81,6 +81,6 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(n.t
 const rs=x=>'Rs '+x.toLocaleString('en-IN'),$=i=>document.getElementById(i);
 const row=(l,v,c)=>{const li=document.createElement('li');if(c)li.className=c;for(const x of[l,v]){const e=document.createElement('span');e.textContent=x;li.append(e)}$('names').append(li)};
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const t=d.baraati.reduce((a,p)=>a+p.amount,0);
-$('day').textContent=', Day '+d.day;$('got').textContent='Jama hue: '+rs(t);$('spent').textContent='Kharch hue: '+rs(d.spent);$('fill').style.width=t/d.target*100+'%';
+$('day').textContent=', Day '+d.day;$('got').textContent='Jama hue: '+rs(t);$('left').textContent='Baqi: '+rs(d.target-t);$('fill').style.width=t/d.target*100+'%';
 d.baraati.forEach((p,i)=>row(`${i+1}. ${p.name}`,rs(p.amount)));row(`${d.baraati.length+1}. Aap?`,'Jagah khali hai','open')}).catch(()=>{$('got').textContent='Total abhi load nahi hua'});
 }</script></body></html>
